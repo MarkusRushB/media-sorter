@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "markusrushb-media-sorter"
+version = "0.1.0"
+description = "Preview and copy photos and videos by date, camera and folder name."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.optional-dependencies]
+metadata = ["Pillow", "tifffile"]
+
+[project.scripts]
+media-sorter = "media_sorter:main"
+
+[tool.setuptools]
+py-modules = ["media_sorter"]

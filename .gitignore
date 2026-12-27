@@ -4,3 +4,8 @@ __pycache__/
 *.jsonl
 manifest*.json
 *.zip
+
+# Local packaging artifacts
+build/
+dist/
+*.egg-info/

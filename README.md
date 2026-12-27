@@ -1,5 +1,7 @@
 # 影像整理器 / Media Sorter
 
+**不分析画面，主题完全取自原文件夹名，不接入 Lightroom。** 日期和器材可从元数据读取。
+
 把照片和视频**复制**到新的项目目录。原位置、文件名和文件内容都不改。默认只预览，必须加 `--apply` 才会写目标。
 
 ```text
@@ -8,7 +10,24 @@
 └── 视频/2025-10-02-Nikon Zf-示例晚霞/
 ```
 
-## 怎么运行
+## 用 pip 安装
+
+需要 Python 3.10+。在虚拟环境中从 GitHub 安装（需要 Git，无需 PyPI 同名包）。
+
+```bash
+python -m pip install "markusrushb-media-sorter[metadata] @ git+https://github.com/MarkusRushB/media-sorter.git"
+media-sorter --help
+```
+
+已下载源码时，在仓库根目录运行 `python -m pip install ".[metadata]"`。只按目录整理可改用 `python -m pip install .`。安装后在任意目录都能使用以下命令。
+
+```powershell
+media-sorter 'D:\照片源' --output 'D:\影像整理' --manifest
+# 核对预览后再执行复制
+media-sorter 'D:\照片源' --output 'D:\影像整理' --apply
+```
+
+## 直接运行源码
 
 需要 Python 3.10+。建议在虚拟环境安装可选的照片元数据依赖；不装也能按文件夹整理，但识别不到照片内的相机和拍摄日期。视频元数据可用 PATH 中的 FFmpeg/ffprobe，或用 `--ffprobe` 指定路径。
 
@@ -35,3 +54,5 @@ python -B -m unittest -v
 ```
 
 测试数据由测试代码临时生成，不包含任何真实媒体。当前测试覆盖执行入口、预览、复制与重跑、同名保护、源目标重叠保护；实际相机格式、盘符权限和 Windows 文件系统仍应先用几张副本试跑。
+
+代码采用 [MIT 许可](LICENSE)。
